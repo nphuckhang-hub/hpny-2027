@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="vi">
+<!--
+===========================================================================
+  HƯỚNG DẪN NHANH: CÁC CHỖ BẠN CÓ THỂ TỰ CHỈNH SỬA CÂU TỪ
+  Mẹo: Nhấn Ctrl+F (Windows) hoặc Cmd+F (Mac), gõ "[MỤC" để nhảy nhanh tới từng chỗ.
+---------------------------------------------------------------------------
+  [MỤC 1]  Tiêu đề tab trình duyệt & chữ xem trước khi gửi link Instagram
+  [MỤC 2]  Dòng mở đầu nhỏ ở đầu khung thiệp
+  [MỤC 3]  Tiêu đề lớn chính giữa ("Chúc Mừng / Năm Mới")
+  [MỤC 4]  Con số năm ("2027")
+  [MỤC 5]  Lời chào & tên người nhận ("Gửi em Hà,")
+  [MỤC 6]  Đoạn chúc thứ nhất (sức khỏe, bình an, xinh đẹp, rạng ngời)
+  [MỤC 7]  Đoạn chúc thứ hai (thành công & chúc cả gia đình em)
+  [MỤC 8]  Dòng chữ ký cuối thiệp (có thể thêm tên bạn vào đây)
+  [MỤC 9]  Chữ hiển thị trên nút bấm
+  [MỤC 10] Dòng gợi ý chạm màn hình ở phía dưới thiệp
+  [MỤC 11] Danh sách 15 lời chúc ngắn hiện ngẫu nhiên mỗi lần bấm nút
+---------------------------------------------------------------------------
+  LƯU Ý NHỎ KHI SỬA:
+  - Chỉ sửa phần chữ tiếng Việt bên trong thẻ HTML hoặc trong dấu nháy '...'
+  - Không xóa các thẻ như <br>, </p>, dấu phẩy (,) hay dấu ngoặc kép/đơn
+  - Khi lưu file bằng Notepad / VS Code, chọn encoding UTF-8 để không lỗi dấu
+===========================================================================
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- [TÙY CHỌN] Màu thanh trạng thái iPhone khớp với bầu trời đêm tối sâu -->
+<meta name="theme-color" content="#05030a">
+
+<!-- ✏️ [MỤC 1] TIÊU ĐỀ TAB TRÌNH DUYỆT & XEM TRƯỚC KHI GỬI LINK (chỉ sửa nội dung trong content="..." và <title>...</title>) -->
+<meta property="og:title" content="Chúc Mừng Năm Mới 2027, Hà nhóaa ✨">
+<meta property="og:description" content="Một tấm thiệp pháo hoa nhỏ xinh kèm lời chúc dịu dàng gửi đến em và gia đình.">
+<title>Chúc Mừng Năm Mới 2027, Hà Nhé ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background-color: #030207;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    color: #fff6f8;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding:
+      max(18px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Lớp nền trời đêm cố định riêng biệt (tránh giật/nháy nền khi thanh Safari, Chrome, Instagram co giãn) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -40px;
+    z-index: 0;
+    pointer-events: none;
+    /* [TÙY CHỌN] Nền bầu trời đêm tối sâu giúp pháo hoa nổi bật hơn.
+       Nếu muốn sáng hơn hoặc tối hơn, bạn chỉ cần chỉnh các mã màu #260f20, #13081a, #090411, #030207 bên dưới. */
+    background:
+      radial-gradient(ellipse at 18% 12%, rgba(190, 96, 148, 0.055) 0%, transparent 44%),
+      radial-gradient(ellipse at 82% 16%, rgba(215, 162, 128, 0.04) 0%, transparent 42%),
+      radial-gradient(ellipse at 50% 108%, #260f20 0%, #13081a 30%, #090411 62%, #030207 100%);
+  }
+
+  #stars, #sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  #stars {
+    z-index: 1;
+  }
+
+  #sky {
+    z-index: 2;
+  }
+
+  /* Khối chứa khung thiệp và dòng gợi ý bên dưới */
+  .stage {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Trên màn hình điện thoại dọc: đặt khung thiệp ở nửa dưới để chừa trọn nửa trên cho pháo hoa */
+  @media (max-width: 540px) and (min-height: 600px) {
+    body {
+      justify-content: flex-end;
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Khung neo giữ khung điều ước tách khỏi lớp backdrop-filter của khung chính (chuẩn Safari iPhone) */
+  .card-wrap {
+    position: relative;
+    width: min(92vw, 430px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Khung văn bản gọn ~1/2 chiều cao màn hình — hiệu ứng kính lỏng (Liquid Glass) hiện đại, nhẹ nhàng */
+  .scene {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    text-align: center;
+    padding: clamp(15px, 4vw, 22px) clamp(16px, 4.4vw, 24px);
+    border-radius: 30px;
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 232, 242, 0.032) 38%,
+        rgba(16, 11, 28, 0.24) 100%
+      );
+    border: none;
+    box-shadow:
+      0 20px 52px rgba(0, 0, 0, 0.5),
+      0 4px 14px rgba(0, 0, 0, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.34),
+      inset 0 -1px 1px rgba(255, 220, 236, 0.16),
+      inset 0 0 26px rgba(255, 255, 255, 0.045),
+      inset 0 14px 28px -20px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px) saturate(165%) brightness(1.06);
+    -webkit-backdrop-filter: blur(15px) saturate(165%) brightness(1.06);
+    animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Lời chúc nhỏ hiện lơ lửng phía trên khung thiệp — đồng bộ kính lỏng (Liquid Glass) */
+  .wish-toast {
+    position: absolute;
+    isolation: isolate;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translate(-50%, 8px) scale(0.96);
+    width: min(92vw, 390px);
+    padding: 10px 16px;
+    border-radius: 22px;
+    background:
+      linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.115) 0%,
+        rgba(255, 232, 242, 0.045) 42%,
+        rgba(16, 10, 26, 0.32) 100%
+      );
+    border: none;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.44),
+      0 2px 10px rgba(0, 0, 0, 0.24),
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 1px rgba(255, 222, 236, 0.18),
+      inset 0 0 18px rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(20px) saturate(180%) brightness(1.08);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.08);
+    color: #fff5f8;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+    font-size: clamp(12px, 3.1vw, 13px);
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    transition:
+      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .wish-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  /* Khung điều ước khi bắt đầu trôi nhẹ nhàng lên bầu trời (giảm nháy viền mask-composite trên WebKit khi thu nhỏ) */
+  .wish-toast.is-floating {
+    position: fixed;
+    bottom: auto;
+    margin: 0;
+    transition: none;
+    will-change: transform, opacity;
+    z-index: 5;
+    pointer-events: none;
+    border: none;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.44),
+      0 2px 10px rgba(0, 0, 0, 0.24),
+      inset 0 0 0 1px rgba(255, 240, 246, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(12px) saturate(155%) brightness(1.05);
+    -webkit-backdrop-filter: blur(12px) saturate(155%) brightness(1.05);
+  }
+
+  .wish-toast.is-floating::before {
+    display: none;
+  }
+
+  /* Viền khúc xạ ánh sáng mảnh đặc trưng của kính lỏng (nằm sau chữ, không cắt nội dung) */
+  .scene::before,
+  .wish-toast::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      138deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 228, 240, 0.22) 22%,
+      rgba(255, 255, 255, 0.04) 48%,
+      rgba(196, 224, 255, 0.16) 76%,
+      rgba(255, 224, 236, 0.38) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Lớp ánh bóng dịu trên mặt kính cong, chuyển sáng nhẹ nhàng */
+  .scene::after,
+  .wish-toast::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 85% 42% at 24% -6%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 240, 248, 0.03) 45%, transparent 72%),
+      radial-gradient(ellipse 70% 36% at 80% 108%, rgba(255, 214, 232, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    animation: glassSheen 7.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glassSheen {
+    from { opacity: 0.72; }
+    to { opacity: 1; }
+  }
+
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .scene,
+    .wish-toast {
+      background: rgba(18, 10, 28, 0.78);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene::after,
+    .wish-toast::after {
+      animation: none;
+    }
+  }
+
+  /* [TÙY CHỌN] Cỡ chữ đã được thu gọn để khung văn bản chỉ chiếm khoảng 1/2 màn hình */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #f4d3b2;
+    font-size: clamp(8.8px, 2.3vw, 10px);
+    font-weight: 600;
+    opacity: 0.94;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  h1 {
+    font-family: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(25px, 6.8vw, 38px);
+    line-height: 1.05;
+    margin: 7px 0 4px;
+    color: #ffeaf0;
+    text-shadow:
+      0 0 20px rgba(247, 173, 196, 0.45),
+      0 0 40px rgba(243, 196, 152, 0.18),
+      0 4px 18px rgba(0, 0, 0, 0.72);
+    letter-spacing: -0.01em;
+  }
+
+  .year {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(15px, 4.2vw, 20px);
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    color: #f8d8bc;
+    text-shadow: 0 0 16px rgba(248, 216, 188, 0.38);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px auto 9px;
+    max-width: 140px;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 204, 215, 0.65), transparent);
+  }
+
+  .divider span {
+    color: #f7c2d2;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(247, 194, 210, 0.7);
+  }
+
+  .greeting {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(14px, 3.6vw, 16.5px);
+    color: #ffdbe5;
+    margin: 0 0 5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
+  }
+
+  .message {
+    font-size: clamp(11.8px, 3.05vw, 13px);
+    line-height: 1.54;
+    color: #fdf1f4;
+    font-weight: 400;
+    margin: 0 auto;
+    max-width: 375px;
+    text-wrap: balance;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  .message + .message {
+    margin-top: 7px;
+    color: #fde0e9;
+  }
+
+  .btn-wrap {
+    margin-top: 13px;
+  }
+
+  button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid rgba(255, 240, 244, 0.5);
+    background: linear-gradient(135deg, #f9cad8 0%, #f4cfa9 100%);
+    color: #2f1630;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: clamp(11.8px, 3.05vw, 13px);
+    letter-spacing: 0.01em;
+    box-shadow:
+      0 6px 22px rgba(244, 178, 200, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
+    touch-action: manipulation;
+  }
+
+  button:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 14px rgba(244, 178, 200, 0.28);
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(244, 178, 200, 0.44);
+    }
+  }
+
+  .hint {
+    font-size: 10.5px;
+    color: rgba(240, 218, 228, 0.68);
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  /* [TÙY CHỌN] Màu vàng champagne sáng dịu để làm nổi bật các keyword quan trọng mà không bị chói */
+  .kw {
+    color: #fae2a3;
+    font-weight: 500;
+    text-shadow:
+      0 0 10px rgba(250, 214, 132, 0.34),
+      0 1px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  .hint .kw {
+    color: rgba(248, 224, 168, 0.88);
+    font-weight: 500;
+    text-shadow: none;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0.01;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Tối ưu riêng cho màn hình thấp như iPhone SE / chế độ xoay ngang */
+  @media (max-height: 700px) {
+    .scene {
+      padding: 13px 16px;
+    }
+    h1 {
+      font-size: clamp(23px, 6.4vw, 30px);
+      margin: 5px 0 3px;
+    }
+    .year {
+      font-size: 14.5px;
+    }
+    .divider {
+      margin: 6px auto 7px;
+    }
+    .message {
+      font-size: 11.4px;
+      line-height: 1.46;
+    }
+    .btn-wrap {
+      margin-top: 10px;
+    }
+    button {
+      padding: 8px 18px;
+    }
+    .hint {
+      margin-top: 7px;
+      font-size: 10px;
+    }
+  }
+
+  /* Tối ưu riêng khi xoay ngang iPhone (giữ trọn khung thiệp & khung điều ước, không bị cắt mép trên) */
+  @media (max-height: 500px) {
+    body {
+      justify-content: flex-end;
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+    .card-wrap {
+      width: min(90vw, 560px);
+    }
+    .scene {
+      padding: 10px 20px;
+      border-radius: 22px;
+    }
+    .wish-toast {
+      bottom: calc(100% + 8px);
+      width: min(88vw, 560px);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .kicker {
+      font-size: 8.5px;
+    }
+    h1 {
+      font-size: 19px;
+      line-height: 1.04;
+      margin: 3px 0 1px;
+    }
+    .year {
+      font-size: 12.5px;
+    }
+    .divider {
+      margin: 4px auto;
+    }
+    .greeting {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .message {
+      max-width: none;
+      font-size: 11.2px;
+      line-height: 1.38;
+    }
+    .message + .message {
+      margin-top: 4px;
+    }
+    .btn-wrap {
+      margin-top: 7px;
+    }
+    button {
+      padding: 6px 18px;
+      font-size: 11.2px;
+    }
+    .hint {
+      margin-top: 5px;
+      font-size: 9.5px;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="stage">
+  <div class="card-wrap">
+    <!-- Vị trí tự động hiện câu chúc từ [MỤC 11] khi bấm nút — không sửa nội dung ở đây -->
+    <div class="wish-toast" id="wishToast" role="status" aria-live="polite"></div>
+
+    <main class="scene">
+
+    <!-- ✏️ [MỤC 2] Dòng mở đầu nhỏ phía trên tiêu đề -->
+    <div class="kicker">✦ Một năm mới thật dịu dàng ✦</div>
+
+    <!-- ✏️ [MỤC 3] Tiêu đề lớn (giữ lại thẻ <br> nếu muốn xuống dòng) -->
+    <h1>Chúc Mừng<br>Năm Mới</h1>
+
+    <!-- ✏️ [MỤC 4] Con số năm -->
+    <div class="year">2027</div>
+
+    <div class="divider"><span>♡</span></div>
+
+    <!-- ✏️ [MỤC 5] Lời chào & tên người nhận -->
+    <p class="greeting">Dear em Hà,</p>
+
+    <!-- ✏️ [MỤC 6] Đoạn chúc thứ nhất (dành cho em Hà) -->
+    <p class="message">
+      Chúc em bước sang năm 2027 luôn dồi dào <span class="kw">sức khỏe</span>, thật nhiều <span class="kw">bình an</span> & ngày càng <span class="kw">xinh đẹp</span>, <span class="kw">rạng ngời</span> theo cách riêng của em nhóaaa.
+    </p>
+
+    <!-- ✏️ [MỤC 7] Đoạn chúc thứ hai (dự định, thành công & chúc gia đình em) -->
+    <p class="message">
+      Mong mọi dự định của em đều suôn sẻ, <span class="kw">thành công</span> thật rực rỡ. Anh xin chúc cả <span class="kw">gia đình em</span> một năm mới luôn <span class="kw">khỏe mạnh</span>, <span class="kw">an khang</span>, <span class="kw">may mắn</span> & luôn ngập tràn <span class="kw">tiếng cười</span>.
+    </p>
+
+    <div class="btn-wrap">
+      <!-- ✏️ [MỤC 9] Chữ hiển thị trên nút bấm -->
+      <button id="more" type="button">Chạm nhẹ để nhận 1 điều ước ạ 🤭</button>
+    </div>
+    </main>
+  </div>
+
+  <!-- ✏️ [MỤC 10] Dòng gợi ý nhỏ nằm dưới khung thiệp -->
+  <div class="hint">Em chạm bất kỳ đâu trên màn hình để <span class="kw">thắp sáng bầu trời</span> nhóoo 🎆🎆</div>
+</div>
+
+<script>
+(() => {
+  const starCanvas = document.getElementById('stars');
+  const starCtx = starCanvas.getContext('2d');
+  const skyCanvas = document.getElementById('sky');
+  const ctx = skyCanvas.getContext('2d');
+  const wishToast = document.getElementById('wishToast');
+  const wishBtn = document.getElementById('more');
+
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  let stars = [];
+  let petals = [];
+  let rockets = [];
+  let sparks = [];
+  let halos = [];
+
+  // [TÙY CHỌN] Bảng màu pháo hoa thật trên bầu trời đêm (giữ nguyên màu hồng sữa hiện tại)
+  const palettes = [
+    ['#ffbfd1', '#ff99b8', '#fff5f8', '#ffbfa0'], // Hồng sữa (giữ nguyên màu hiện tại)
+    ['#fff6cc', '#ffd54f', '#ffb300', '#ffe082'], // Vàng kim cổ điển (Gold Chrysanthemum)
+    ['#ffffff', '#e6f0ff', '#c5dcff', '#ffeec2'], // Trắng bạc kim tuyến (Silver Brocade)
+    ['#fff0ed', '#ff5e6c', '#ff2e4c', '#ffd18c'], // Đỏ son rực rỡ (Strontium Red)
+    ['#e8f6ff', '#5cb8ff', '#2b7fff', '#c2e4ff'], // Xanh dương cô-ban (Copper Blue)
+    ['#ebfff3', '#4df09a', '#16c76d', '#c7ffe0'], // Xanh ngọc lục bảo (Barium Emerald)
+    ['#e6ffff', '#4ee6e6', '#10b9d9', '#fff3c4'], // Xanh băng ngọc (Aqua Spark)
+    ['#f7eaff', '#c77dff', '#934dff', '#ffadd6'], // Tím thạch anh (Violet Spark)
+    ['#fff3e0', '#ffab52', '#ff6e1a', '#ffd591'], // Cam đồng ấm áp (Sodium Orange)
+    ['#fcffe0', '#dcff5e', '#ffc83d', '#ffffff'], // Vàng chanh ánh kim (Electric Lime Gold)
+    ['#ffbfd1', '#ff99b8', '#fff5f8', '#ffbfa0'], // Hồng sữa (lặp lại để xuất hiện đều hơn)
+    ['#ff4d5a', '#ffd166', '#fff7e6', '#ff8a5b'], // Phối đôi Đỏ & Vàng kim
+    ['#4ca6ff', '#e8f4ff', '#ffffff', '#80d4ff'], // Phối đôi Xanh dương & Trắng bạc
+    ['#c278ff', '#ffbfd1', '#fff5f8', '#ffd6a5'], // Phối đôi Tím & Hồng sữa
+    ['#ff5e6c', '#ffd166', '#4df09a', '#5cb8ff', '#c77dff', '#ffbfd1', '#fffaf0'] // Pháo đa sắc (Multicolor Peony)
+  ];
+
+  /* =====================================================================
+     ✏️ [MỤC 11] DANH SÁCH LỜI CHÚC NGẮN HIỆN NGẪU NHIÊN KHI BẤM NÚT
+     - Bạn có thể sửa chữ bên trong mỗi cặp dấu nháy '...'
+     - Muốn thêm lời chúc mới: xuống dòng, gõ 'Lời chúc của bạn',
+     - Lưu ý giữ nguyên dấu phẩy (,) ở cuối các dòng (trừ dòng cuối có thể bỏ)
+     ===================================================================== */
+  const wishes = [
+    'Mong 2027 sẽ luôn đối xử thật dịu dàng với em 🤍',
+    'Chúc nụ cười của em luôn rạng rỡ như ánh pháo hoa này ✨',
+    'Chúc em và gia đình một năm mới bình an, khỏe mạnh và ấm áp 🌷',
+    'Chúc em ngày càng xinh đẹp, tự tin và thành công thật nhiều 💫',
+    'Mong mỗi ngày trôi qua đều mang đến cho em thật nhiều điều ngọt ngào 🌸',
+    'Chúc cô gái này ngủ thật ngon, ăn thật khỏe và lòng lúc nào cũng an yên 🌙',
+    'Mong mọi điều em đã mong chờ trong năm 2027 đều nhẹ nhàng trở thành sự thật ✨',
+    'Mong năm mới mang đến cho em thật nhiều cơ hội đẹp và những bước tiến thật xa 🌟',
+    'Chúc gia đình em bốn mùa thuận hòa, lúc nào cũng đầy ắp tiếng cười ấm áp 🏡',
+    'Chúc em năm mới thật nhiều năng lượng tích cực, giữ mãi sự dịu dàng và nụ cười này 🌼',
+    'Mong mọi chuyến đi của em trong 2027 đều bình an và đáng nhớ',
+    'Chúc em năm 2027 thuận lợi đủ đường, tài lộc rủng rỉnh và may mắn ngập tràn ✨',
+    'Mong giữa những ngày bận rộn, em vẫn luôn có được thời gian vui vẻ, tự do cho riêng mình ☕'
+  ];
+
+  let wishBag = [];
+  let lastWish = '';
+  let toastTimer = null;
+  const WISH_HOLD_MS = 3420; // 420ms hiệu ứng hiện lên + 3000ms dừng lại (~3 giây) rồi trôi nhẹ lên
+
+  function getNextWish() {
+    if (wishBag.length === 0) {
+      wishBag = [...wishes];
+      for (let i = wishBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wishBag[i], wishBag[j]] = [wishBag[j], wishBag[i]];
+      }
+      // Tránh lặp lại đúng câu vừa hiện ở lượt trước khi xáo lại bộ mới
+      if (wishBag.length > 1 && wishBag[wishBag.length - 1] === lastWish) {
+        const swapIdx = Math.floor(Math.random() * (wishBag.length - 1));
+        [wishBag[wishBag.length - 1], wishBag[swapIdx]] = [wishBag[swapIdx], wishBag[wishBag.length - 1]];
+      }
+    }
+    lastWish = wishBag.pop();
+    return lastWish;
+  }
+
+  const rand = (a, b) => Math.random() * (b - a) + a;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  let lastPaletteIdx = -1;
+  function pickNextPalette() {
+    let idx = Math.floor(Math.random() * palettes.length);
+    let guard = 0;
+    while (guard++ < 6 && idx === lastPaletteIdx) {
+      idx = Math.floor(Math.random() * palettes.length);
+    }
+    lastPaletteIdx = idx;
+    return palettes[idx];
+  }
+
+  function initAmbient() {
+    stars = Array.from({ length: Math.min(78, Math.floor((w * h) / 7800)) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h * 0.78,
+      r: rand(0.45, 1.45),
+      phase: rand(0, Math.PI * 2),
+      speed: rand(0.01, 0.028),
+      hue: Math.random() > 0.35 ? '255,240,245' : '250,218,186'
+    }));
+
+    petals = Array.from({ length: 16 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: rand(1.2, 2.8),
+      vx: rand(-0.2, 0.24),
+      vy: rand(-0.42, -0.15),
+      alpha: rand(0.12, 0.36),
+      phase: rand(0, Math.PI * 2)
+    }));
+  }
+
+  const preserveCanvas = document.createElement('canvas');
+  const preserveCtx = preserveCanvas.getContext('2d');
+  let ambientInitialized = false;
+  let resizeRaf = 0;
+
+  function getViewportSize() {
+    const vv = window.visualViewport;
+    if (vv && (!vv.scale || Math.abs(vv.scale - 1) < 0.01)) {
+      return {
+        width: Math.round(vv.width),
+        height: Math.round(vv.height)
+      };
+    }
+    return {
+      width: Math.round(window.innerWidth),
+      height: Math.round(window.innerHeight)
+    };
+  }
+
+  function resize(forceReinit = false) {
+    const vp = getViewportSize();
+    const newW = vp.width;
+    const newH = vp.height;
+    const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    if (!newW || !newH) return;
+    if (ambientInitialized && !forceReinit && newW === w && newH === h && newDpr === dpr) return;
+
+    const oldW = w;
+    const oldH = h;
+    const hadSkyBuffer = ambientInitialized && skyCanvas.width > 0 && skyCanvas.height > 0;
+    const majorResize = !ambientInitialized || forceReinit || Math.abs(newW - oldW) > 100 || Math.abs(newH - oldH) > 260;
+
+    // Giữ lại lớp pháo hoa đang nổ khi thanh địa chỉ Safari/Chrome/Instagram trượt ẩn/hiện
+    if (hadSkyBuffer && !majorResize) {
+      preserveCanvas.width = skyCanvas.width;
+      preserveCanvas.height = skyCanvas.height;
+      preserveCtx.setTransform(1, 0, 0, 1, 0, 0);
+      preserveCtx.clearRect(0, 0, preserveCanvas.width, preserveCanvas.height);
+      preserveCtx.drawImage(skyCanvas, 0, 0);
+    }
+
+    w = newW;
+    h = newH;
+    dpr = newDpr;
+
+    [starCanvas, skyCanvas].forEach(c => {
+      c.width = w * dpr;
+      c.height = h * dpr;
+      c.style.width = w + 'px';
+      c.style.height = h + 'px';
+    });
+
+    starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (hadSkyBuffer && !majorResize) {
+      ctx.drawImage(preserveCanvas, 0, 0, oldW, oldH);
+    }
+
+    if (majorResize) {
+      initAmbient();
+      ambientInitialized = true;
+    } else {
+      const sx = oldW > 0 ? w / oldW : 1;
+      for (let i = 0; i < stars.length; i++) {
+        stars[i].x *= sx;
+        if (stars[i].y > h * 0.85) stars[i].y = Math.random() * h * 0.78;
+      }
+      for (let i = 0; i < petals.length; i++) {
+        petals[i].x *= sx;
+        if (petals[i].y > h + 12) petals[i].y = Math.random() * h;
+      }
+    }
+  }
+
+  function scheduleResize() {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      resize();
+    });
+  }
+
+  window.addEventListener('resize', scheduleResize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleResize, { passive: true });
+  }
+  window.addEventListener('orientationchange', () => setTimeout(() => resize(), 200), { passive: true });
+  resize(true);
+
+  function scheduleLaunch(fn, delay) {
+    setTimeout(() => {
+      if (!document.hidden) fn();
+    }, delay);
+  }
+
+  function launch(
+    x = rand(w * 0.12, w * 0.88),
+    y = rand(h * 0.09, h > w ? h * 0.39 : h * 0.44),
+    palette = pickNextPalette()
+  ) {
+    rockets.push({
+      x,
+      y: h + 12,
+      ox: x,
+      oy: h + 12,
+      tx: x,
+      ty: y,
+      v: rand(5.8, 8.2),
+      palette
+    });
+  }
+
+  function burst(x, y, palette) {
+    const count = Math.min(w, h) < 520 ? 58 : 76;
+    const maxSpeed = Math.min(w, h) < 520 ? 3.8 : 4.8;
+    for (let i = 0; i < count; i++) {
+      if (sparks.length > 720) break;
+      const angle = rand(0, Math.PI * 2);
+      const speed = rand(0.95, maxSpeed);
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        drag: 0.976,
+        grav: 0.025,
+        life: rand(50, 84),
+        max: 84,
+        color: pick(palette),
+        sz: rand(1.2, 2.5),
+        twinkle: Math.random() > 0.52
+      });
+    }
+  }
+
+  // Hiệu ứng bung pháo hoa nhẹ nhàng, êm dịu khi điều ước trôi lên đến bầu trời
+  function burstWish(x, y, palette) {
+    const mobile = Math.min(w, h) < 520;
+    halos.push({
+      x,
+      y,
+      r: 5,
+      maxR: mobile ? 56 : 72,
+      life: 36,
+      max: 36,
+      color: palette[0]
+    });
+
+    const outerCount = mobile ? 48 : 62;
+    const outerMaxSpeed = mobile ? 2.75 : 3.55;
+    for (let i = 0; i < outerCount; i++) {
+      if (sparks.length > 860) break;
+      const angle = (Math.PI * 2 * i) / outerCount + rand(-0.08, 0.08);
+      const speed = rand(0.95, outerMaxSpeed);
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        drag: 0.979,
+        grav: 0.015,
+        life: rand(72, 110),
+        max: 110,
+        color: pick(palette),
+        sz: rand(1.15, 2.35),
+        twinkle: true
+      });
+    }
+
+    const innerCount = mobile ? 22 : 28;
+    for (let i = 0; i < innerCount; i++) {
+      if (sparks.length > 880) break;
+      const angle = rand(0, Math.PI * 2);
+      const speed = rand(0.28, mobile ? 1.25 : 1.6);
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        drag: 0.976,
+        grav: 0.01,
+        life: rand(56, 90),
+        max: 90,
+        color: palette[2] || '#fff5f8',
+        sz: rand(0.95, 1.85),
+        twinkle: true
+      });
+    }
+  }
+
+  // Cho khung điều ước trôi nhẹ nhàng lên bầu trời theo hướng pháo hoa rồi tự bung sáng
+  function launchWishToSky() {
+    if (!wishToast.classList.contains('show')) return;
+    const rect = wishToast.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const palette = pickNextPalette();
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      wishToast.classList.remove('show');
+      const tx = Math.min(w * 0.78, Math.max(w * 0.22, rect.left + rect.width / 2));
+      const ty = h > w ? Math.max(82, h * 0.16) : Math.max(66, h * 0.12);
+      setTimeout(() => burstWish(tx, ty, palette), 420);
+      return;
+    }
+
+    const floater = wishToast.cloneNode(true);
+    floater.removeAttribute('id');
+    floater.setAttribute('aria-hidden', 'true');
+    floater.classList.remove('show');
+    floater.classList.add('is-floating');
+    floater.style.left = rect.left + 'px';
+    floater.style.top = rect.top + 'px';
+    floater.style.width = rect.width + 'px';
+    floater.style.height = rect.height + 'px';
+    floater.style.bottom = 'auto';
+    floater.style.opacity = '1';
+    floater.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    document.body.appendChild(floater);
+
+    // Ẩn ngay khung gốc trong cùng một nhịp vẽ để chuyển giao mượt không chớp
+    wishToast.style.transition = 'none';
+    wishToast.classList.remove('show');
+    void wishToast.offsetHeight;
+    wishToast.style.transition = '';
+
+    const startX = rect.left + rect.width / 2;
+    const startY = rect.top + rect.height / 2;
+    const maxOffsetX = Math.min(24, w * 0.05);
+    let targetX = Math.min(w * 0.78, Math.max(w * 0.22, startX + rand(-maxOffsetX, maxOffsetX)));
+    let targetY;
+    if (h > w) {
+      targetY = Math.max(82, Math.min(rect.top - 110, h * 0.16));
+    } else if (rect.top >= 72) {
+      targetY = Math.max(32, Math.min(rect.top - 52, h * 0.14));
+    } else {
+      // Màn hình xoay ngang thấp: điều ước trôi nhẹ sang vùng trời trống bên trái/phải rồi bung
+      targetX = Math.min(w * 0.84, Math.max(w * 0.16, startX + (Math.random() < 0.5 ? -1 : 1) * Math.min(180, w * 0.24)));
+      targetY = Math.max(24, rect.top - 6);
+    }
+    const travel = Math.hypot(targetX - startX, targetY - startY);
+    const duration = Math.min(2800, Math.max(1850, 1250 + travel * 4.5));
+    const swayX = rand(-10, 10);
+
+    const startTime = performance.now();
+    let lastTrail = startTime;
+
+    function step(now) {
+      const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+      // Nhịp bay sine ease-in-out: khởi động thật nhẹ, trôi êm và giảm tốc tự nhiên trước khi bung
+      const ease = -(Math.cos(Math.PI * t) - 1) / 2;
+      const dx = (targetX - startX) * ease + Math.sin(t * Math.PI) * swayX;
+      const dy = (targetY - startY) * ease;
+      const curX = startX + dx;
+      const curY = startY + dy;
+
+      const scale = t < 0.5
+        ? 1 - 0.12 * (t / 0.5)
+        : 0.88 - 0.46 * Math.pow((t - 0.5) / 0.5, 1.15);
+      const opacity = t < 0.52
+        ? 1 - 0.12 * (t / 0.52)
+        : 0.88 * Math.pow(1 - (t - 0.52) / 0.48, 1.25);
+
+      floater.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+      floater.style.opacity = Math.max(0, opacity).toFixed(3);
+
+      // Bụi sáng li ti rớt nhẹ theo đường bay của điều ước
+      if (now - lastTrail >= 46 && t < 0.96 && sparks.length < 840) {
+        lastTrail = now;
+        const tailCount = t > 0.4 ? 2 : 1;
+        for (let k = 0; k < tailCount; k++) {
+          sparks.push({
+            x: curX + rand(-14 * scale, 14 * scale),
+            y: curY + rect.height * scale * 0.36,
+            vx: rand(-0.22, 0.22),
+            vy: rand(0.18, 0.52),
+            drag: 0.97,
+            grav: 0.012,
+            life: rand(26, 46),
+            max: 46,
+            color: k === 0 ? (palette[2] || '#fff5f8') : palette[0],
+            sz: rand(0.8, 1.65),
+            twinkle: true
+          });
+        }
+        // Gần đến đỉnh thì tụ ánh sáng nhỏ ngay tâm điều ước trước khi bung pháo
+        if (t > 0.65) {
+          sparks.push({
+            x: curX,
+            y: curY,
+            vx: 0,
+            vy: 0,
+            drag: 0.94,
+            grav: 0,
+            life: 16,
+            max: 16,
+            color: palette[0],
+            sz: 1.8 + (t - 0.65) * 2.8,
+            twinkle: false
+          });
+        }
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        floater.remove();
+        if (!document.hidden) burstWish(targetX, targetY, palette);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+
+  function drawStars(k) {
+    starCtx.clearRect(0, 0, w, h);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.phase += s.speed * k;
+      const a = 0.16 + 0.48 * (0.5 + 0.5 * Math.sin(s.phase));
+      starCtx.fillStyle = `rgba(${s.hue},${a.toFixed(3)})`;
+      starCtx.beginPath();
+      starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      starCtx.fill();
+    }
+
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      p.phase += 0.018 * k;
+      p.x += (p.vx + Math.sin(p.phase) * 0.15) * k;
+      p.y += p.vy * k;
+      if (p.y < -12) {
+        p.y = h + 12;
+        p.x = Math.random() * w;
+      }
+      if (p.x < -12) p.x = w + 12;
+      if (p.x > w + 12) p.x = -12;
+
+      const grad = starCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+      grad.addColorStop(0, `rgba(255, 224, 232, ${p.alpha})`);
+      grad.addColorStop(1, 'rgba(255, 224, 232, 0)');
+      starCtx.fillStyle = grad;
+      starCtx.beginPath();
+      starCtx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+      starCtx.fill();
+    }
+  }
+
+  // Đồng bộ tốc độ theo thời gian thực để 30Hz (tiết kiệm pin), 60Hz và 120Hz ProMotion mượt như nhau
+  const AUTO_LAUNCH_INTERVAL = 50 / 60; // ~0.83s mỗi quả pháo tự động
+  let autoLaunchTimer = AUTO_LAUNCH_INTERVAL; // bắn quả đầu ngay như bản cũ
+  let lastFrameTime = performance.now();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastFrameTime = performance.now();
+      autoLaunchTimer = 0;
+    }
+  });
+
+  function animate(now) {
+    if (typeof now !== 'number') now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+    const k = dt * 60; // k = 1 ở 60Hz, k = 0.5 ở 120Hz, k = 2 ở 30Hz
+
+    drawStars(k);
+
+    // Đuôi pháo hoa mềm mại, đồng nhất độ dài ở mọi tần số quét
+    ctx.globalCompositeOperation = 'destination-out';
+    const fadeAlpha = 1 - Math.pow(1 - 0.145, k);
+    ctx.fillStyle = `rgba(0, 0, 0, ${fadeAlpha.toFixed(4)})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+
+    if (!document.hidden) {
+      autoLaunchTimer += dt;
+      if (autoLaunchTimer >= AUTO_LAUNCH_INTERVAL) {
+        autoLaunchTimer %= AUTO_LAUNCH_INTERVAL;
+        launch();
+      }
+    }
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      const dx = r.tx - r.x;
+      const dy = r.ty - r.y;
+      const dist = Math.hypot(dx, dy);
+      const stepDist = r.v * k;
+
+      if (dist <= stepDist + 4) {
+        burst(r.tx, r.ty, r.palette);
+        rockets.splice(i, 1);
+        continue;
+      }
+
+      const ux = dx / dist;
+      const uy = dy / dist;
+      r.x += ux * stepDist;
+      r.y += uy * stepDist;
+
+      const traveled = Math.hypot(r.x - r.ox, r.y - r.oy);
+      const tailLen = Math.min(traveled, r.v * 1.15);
+
+      ctx.strokeStyle = r.palette[1] || r.palette[0];
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(r.x - ux * tailLen, r.y - uy * tailLen);
+      ctx.lineTo(r.x, r.y);
+      ctx.stroke();
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      const dragFactor = Math.pow(p.drag, k);
+      p.x += p.vx * k;
+      p.y += p.vy * k;
+      p.vx *= dragFactor;
+      p.vy = p.vy * dragFactor + p.grav * k;
+      p.life -= k;
+
+      if (p.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+
+      let alpha = Math.max(0, p.life / p.max);
+      if (p.twinkle && p.life < 30 && Math.floor(p.life / 2) % 2 === 0) {
+        alpha *= 0.35;
+      }
+
+      // Quầng sáng dịu bên ngoài (nhẹ máy, chạy mượt trên iPhone)
+      ctx.globalAlpha = alpha * 0.28;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.sz * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lõi tia pháo sáng rõ trên nền đêm tối sâu
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (let i = halos.length - 1; i >= 0; i--) {
+      const halo = halos[i];
+      halo.life -= k;
+      if (halo.life <= 0) {
+        halos.splice(i, 1);
+        continue;
+      }
+      const p = 1 - halo.life / halo.max;
+      const radius = halo.r + (halo.maxR - halo.r) * (1 - Math.pow(1 - p, 2));
+      const a = Math.pow(halo.life / halo.max, 1.5);
+      const grad = ctx.createRadialGradient(halo.x, halo.y, 0, halo.x, halo.y, radius);
+      grad.addColorStop(0, halo.color);
+      grad.addColorStop(0.35, halo.color);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.globalAlpha = a * 0.24;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(halo.x, halo.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+
+  // Màn pháo hoa mở đầu trong khoảng trời phía trên khung thiệp (hồng sữa, vàng kim & đa sắc)
+  scheduleLaunch(() => launch(w * 0.2, h * 0.24, palettes[0]), 420);
+  scheduleLaunch(() => launch(w * 0.8, h * 0.2, palettes[1]), 760);
+  scheduleLaunch(() => launch(w * 0.5, h > w ? Math.max(92, h * 0.19) : Math.max(76, h * 0.16), palettes[14]), 1150);
+
+  // Chạm bất kỳ đâu trên màn hình để bắn pháo hoa
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    const baseX = e.clientX;
+    const baseY = Math.min(Math.max(e.clientY, h * 0.08), h * 0.55);
+    launch(baseX, baseY);
+    launch(Math.min(w * 0.92, Math.max(w * 0.08, baseX + rand(-70, 70))), Math.max(h * 0.08, baseY + rand(-65, 30)));
+  }, { passive: true });
+
+  // Bấm nút hiện lần lượt lời chúc ở [MỤC 11] và bắn một loạt pháo hoa đa sắc
+  wishBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+  wishBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+
+    wishToast.textContent = getNextWish();
+    wishToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(launchWishToSky, WISH_HOLD_MS);
+
+    launch(w * 0.5, h > w ? Math.max(92, h * 0.19) : Math.max(76, h * 0.16));
+    for (let i = 0; i < 5; i++) {
+      scheduleLaunch(() => launch(rand(w * 0.14, w * 0.86), rand(h * 0.09, h * 0.39)), 180 + i * 170);
+    }
+  });
+})();
+</script>
+</body>
+</html>
