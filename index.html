@@ -143,7 +143,7 @@
     isolation: isolate;
     width: 100%;
     text-align: center;
-    padding: clamp(15px, 4vw, 22px) clamp(16px, 4.4vw, 24px);
+    padding: clamp(19px, 4.6vw, 24px) clamp(16px, 4.4vw, 24px) clamp(15px, 4vw, 22px);
     border-radius: 30px;
     background:
       linear-gradient(
@@ -170,7 +170,7 @@
     position: absolute;
     isolation: isolate;
     left: 50%;
-    bottom: calc(100% + 12px);
+    bottom: calc(100% + 84px);
     transform: translate(-50%, 8px) scale(0.96);
     width: min(92vw, 390px);
     padding: 10px 16px;
@@ -289,7 +289,20 @@
 
   @media (prefers-reduced-motion: reduce) {
     .scene::after,
-    .wish-toast::after {
+    .wish-toast::after,
+    .bunny-wrap,
+    .bunny-shadow,
+    .bunny-ear-l,
+    .bunny-ear-r,
+    .bunny-bow,
+    .bunny-arm-l,
+    .bunny-arm-r,
+    .bunny-foot-l,
+    .bunny-foot-r,
+    .bunny-tail,
+    .bunny-bell,
+    .bunny-eyes,
+    .sp {
       animation: none;
     }
   }
@@ -443,6 +456,265 @@
     text-shadow: none;
   }
 
+  /* =====================================================================
+     [TÙY CHỌN] EM THỎ BÔNG ĐÁNG YÊU NHẢY MÚA TRÊN CẠNH TRÊN Ô LỜI CHÚC
+     (Phong cách hoạt hình màu hồng trắng nhạt, tự tối ưu cho iPhone dọc & ngang)
+     ===================================================================== */
+  .bunny-perch {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 6px);
+    transform: translateX(-50%);
+    width: clamp(66px, 18vw, 78px);
+    aspect-ratio: 120 / 116;
+    z-index: 3;
+    pointer-events: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .bunny-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    width: 58%;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(16, 6, 22, 0.42) 0%, rgba(255, 200, 220, 0.14) 55%, transparent 78%);
+    pointer-events: none;
+    animation: bunnyShadowDance 1.9s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .bunny-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .bunny-sparkles svg,
+  .bunny-wrap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .bunny-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 94%;
+    animation: bunnyDance 1.9s ease-in-out infinite;
+    filter: drop-shadow(0 4px 10px rgba(255, 206, 224, 0.24)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.36));
+    will-change: transform;
+  }
+
+  .bunny-ear-l,
+  .bunny-ear-r,
+  .bunny-bow,
+  .bunny-arm-l,
+  .bunny-arm-r,
+  .bunny-foot-l,
+  .bunny-foot-r,
+  .bunny-tail,
+  .bunny-bell,
+  .bunny-eyes {
+    transform-box: view-box;
+    will-change: transform;
+  }
+
+  .bunny-ear-l {
+    transform-origin: 45px 42px;
+    animation: earWiggleL 1.9s ease-in-out infinite;
+  }
+
+  .bunny-ear-r {
+    transform-origin: 75px 42px;
+    animation: earWiggleR 1.9s ease-in-out infinite;
+  }
+
+  .bunny-bow {
+    transform-origin: 44px 36px;
+    animation: bowBob 1.9s ease-in-out infinite;
+  }
+
+  .bunny-arm-l {
+    transform-origin: 44px 80px;
+    animation: armWaveL 0.95s ease-in-out infinite alternate;
+  }
+
+  .bunny-arm-r {
+    transform-origin: 76px 80px;
+    animation: armWaveR 0.95s ease-in-out infinite alternate;
+  }
+
+  .bunny-foot-l {
+    transform-origin: 48.5px 102px;
+    animation: footTapL 1.9s ease-in-out infinite;
+  }
+
+  .bunny-foot-r {
+    transform-origin: 71.5px 102px;
+    animation: footTapR 1.9s ease-in-out infinite;
+  }
+
+  .bunny-tail {
+    transform-origin: 75px 95.5px;
+    animation: tailWag 0.95s ease-in-out infinite alternate;
+  }
+
+  .bunny-bell {
+    transform-origin: 60px 76px;
+    animation: bellSwing 1.9s ease-in-out infinite;
+  }
+
+  .bunny-eyes {
+    transform-origin: 60px 54.2px;
+    animation: bunnyBlink 4.4s ease-in-out infinite;
+  }
+
+  .sp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparklePop 2.4s ease-in-out infinite;
+  }
+
+  .sp-2 { animation-delay: 0.7s; animation-duration: 2.1s; }
+  .sp-3 { animation-delay: 1.2s; animation-duration: 2.7s; }
+  .sp-4 { animation-delay: 0.35s; animation-duration: 2.5s; }
+  .sp-heart { animation-delay: 0.95s; animation-duration: 2.6s; }
+
+  /* Thỏ nhảy reo vui khi bấm nút điều ước hoặc chạm trực tiếp vào em thỏ */
+  .bunny-perch.is-excited .bunny-wrap {
+    animation: bunnyCheer 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) 1;
+  }
+
+  .bunny-perch.is-excited .bunny-arm-l {
+    animation: armCheerL 0.24s ease-in-out infinite alternate;
+  }
+
+  .bunny-perch.is-excited .bunny-arm-r {
+    animation: armCheerR 0.24s ease-in-out infinite alternate;
+  }
+
+  .bunny-perch.is-excited .bunny-shadow {
+    animation: bunnyShadowCheer 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) 1;
+  }
+
+  .bunny-perch.is-excited .sp {
+    animation-duration: 0.65s;
+  }
+
+  @keyframes bunnyDance {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    10%      { transform: translateY(1.5px) rotate(-1deg) scale(1.035, 0.955); }
+    26%      { transform: translateY(-7.5px) rotate(-4.5deg) scale(0.98, 1.03); }
+    42%      { transform: translateY(1px) rotate(0deg) scale(1.028, 0.965); }
+    52%      { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    62%      { transform: translateY(1.5px) rotate(1deg) scale(1.035, 0.955); }
+    78%      { transform: translateY(-7.5px) rotate(4.5deg) scale(0.98, 1.03); }
+    92%      { transform: translateY(1px) rotate(0deg) scale(1.025, 0.97); }
+  }
+
+  @keyframes bunnyCheer {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    12%      { transform: translateY(2px) scale(1.06, 0.92); }
+    32%      { transform: translateY(-13px) rotate(-5deg) scale(0.97, 1.06); }
+    50%      { transform: translateY(1.5px) rotate(0deg) scale(1.05, 0.94); }
+    70%      { transform: translateY(-11px) rotate(5deg) scale(0.97, 1.05); }
+    88%      { transform: translateY(1px) scale(1.03, 0.97); }
+  }
+
+  @keyframes bunnyShadowDance {
+    0%, 52%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.9; }
+    26%, 78%      { transform: translateX(-50%) scaleX(0.66); opacity: 0.48; }
+    10%, 62%      { transform: translateX(-50%) scaleX(1.06); opacity: 0.96; }
+  }
+
+  @keyframes bunnyShadowCheer {
+    0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.9; }
+    32%, 70% { transform: translateX(-50%) scaleX(0.52); opacity: 0.34; }
+    50%      { transform: translateX(-50%) scaleX(1.08); opacity: 0.96; }
+  }
+
+  @keyframes earWiggleL {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    12%           { transform: rotate(-6deg); }
+    28%           { transform: rotate(8deg); }
+    64%           { transform: rotate(4deg); }
+    80%           { transform: rotate(-9deg); }
+  }
+
+  @keyframes earWiggleR {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    12%           { transform: rotate(6deg); }
+    28%           { transform: rotate(-8deg); }
+    64%           { transform: rotate(-4deg); }
+    80%           { transform: rotate(9deg); }
+  }
+
+  @keyframes bowBob {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    28%           { transform: rotate(5deg) translateY(-0.6px); }
+    80%           { transform: rotate(-5deg) translateY(-0.6px); }
+  }
+
+  @keyframes armWaveL {
+    from { transform: rotate(-16deg); }
+    to   { transform: rotate(18deg); }
+  }
+
+  @keyframes armWaveR {
+    from { transform: rotate(16deg); }
+    to   { transform: rotate(-18deg); }
+  }
+
+  @keyframes armCheerL {
+    from { transform: rotate(-28deg); }
+    to   { transform: rotate(22deg); }
+  }
+
+  @keyframes armCheerR {
+    from { transform: rotate(28deg); }
+    to   { transform: rotate(-22deg); }
+  }
+
+  @keyframes footTapL {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    26%           { transform: rotate(9deg) translateY(-1px); }
+    78%           { transform: rotate(-6deg); }
+  }
+
+  @keyframes footTapR {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    26%           { transform: rotate(-6deg); }
+    78%           { transform: rotate(9deg) translateY(-1px); }
+  }
+
+  @keyframes tailWag {
+    from { transform: translateX(-1px) rotate(-6deg); }
+    to   { transform: translateX(1.5px) rotate(8deg); }
+  }
+
+  @keyframes bellSwing {
+    0%, 52%, 100% { transform: rotate(0deg); }
+    26%           { transform: rotate(12deg); }
+    78%           { transform: rotate(-12deg); }
+  }
+
+  @keyframes bunnyBlink {
+    0%, 44%, 49%, 92%, 97%, 100% { transform: scaleY(1); }
+    46.5%, 94.5%                 { transform: scaleY(0.12); }
+  }
+
+  @keyframes sparklePop {
+    0%, 100% { opacity: 0.28; transform: scale(0.75) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.12) rotate(10deg); }
+  }
+
   @keyframes rise {
     from {
       opacity: 0.01;
@@ -456,8 +728,15 @@
 
   /* Tối ưu riêng cho màn hình thấp như iPhone SE / chế độ xoay ngang */
   @media (max-height: 700px) {
+    .bunny-perch {
+      width: 62px;
+      bottom: calc(100% - 5px);
+    }
+    .wish-toast {
+      bottom: calc(100% + 72px);
+    }
     .scene {
-      padding: 13px 16px;
+      padding: 16px 16px 13px;
     }
     h1 {
       font-size: clamp(23px, 6.4vw, 30px);
@@ -502,13 +781,25 @@
       padding: 10px 20px;
       border-radius: 22px;
     }
+    .bunny-perch {
+      left: auto;
+      right: 10px;
+      bottom: calc(100% - 5px);
+      transform: none;
+      width: 52px;
+    }
     .wish-toast {
+      left: 0;
       bottom: calc(100% + 8px);
-      width: min(88vw, 560px);
+      transform: translate(0, 8px) scale(0.96);
+      width: calc(100% - 72px);
       padding: 6px 14px;
       border-radius: 16px;
       font-size: 11.5px;
       line-height: 1.35;
+    }
+    .wish-toast.show {
+      transform: translate(0, 0) scale(1);
     }
     .kicker {
       font-size: 8.5px;
@@ -559,6 +850,139 @@
     <!-- Vị trí tự động hiện câu chúc từ [MỤC 11] khi bấm nút — không sửa nội dung ở đây -->
     <div class="wish-toast" id="wishToast" role="status" aria-live="polite"></div>
 
+    <!-- Em thỏ bông đáng yêu nhảy múa trên cạnh trên ô lời chúc (bản thỏ bông v1) -->
+    <div class="bunny-perch" id="bunnyPerch" aria-hidden="true">
+      <div class="bunny-shadow"></div>
+      <div class="bunny-sparkles">
+        <svg viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="sp sp-1" d="M16 26 L17.6 30.4 L22 32 L17.6 33.6 L16 38 L14.4 33.6 L10 32 L14.4 30.4 Z" fill="#fae2a3"/>
+          <path class="sp sp-2" d="M104 22 L105.4 25.6 L109 27 L105.4 28.4 L104 32 L102.6 28.4 L99 27 L102.6 25.6 Z" fill="#ffd4e3"/>
+          <circle class="sp sp-3" cx="13" cy="54" r="2.2" fill="#ffd8e6"/>
+          <circle class="sp sp-4" cx="106" cy="50" r="2.1" fill="#fae2a3"/>
+          <path class="sp sp-heart" d="M97 16.5 C97 14.8 94.8 14.4 94.2 16 C93.6 14.4 91.4 14.8 91.4 16.5 C91.4 18.6 94.2 20.5 94.2 20.5 C94.2 20.5 97 18.6 97 16.5 Z" fill="#ffb8cf"/>
+          <circle class="sp sp-2" cx="24" cy="14" r="1.5" fill="#fff4f8"/>
+        </svg>
+      </div>
+      <div class="bunny-wrap">
+        <svg viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bunnyFur" cx="42%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#fffefe"/>
+              <stop offset="58%" stop-color="#fff2f6"/>
+              <stop offset="100%" stop-color="#f7dce6"/>
+            </radialGradient>
+            <radialGradient id="bunnyBodyFur" cx="45%" cy="28%" r="76%">
+              <stop offset="0%" stop-color="#fffefe"/>
+              <stop offset="60%" stop-color="#fff0f5"/>
+              <stop offset="100%" stop-color="#f5d7e3"/>
+            </radialGradient>
+            <linearGradient id="bunnyPink" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffd9e6"/>
+              <stop offset="100%" stop-color="#ffadc6"/>
+            </linearGradient>
+            <linearGradient id="bunnyBow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe2ed"/>
+              <stop offset="100%" stop-color="#ffa9c4"/>
+            </linearGradient>
+            <linearGradient id="bunnyScarf" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffc3d6"/>
+              <stop offset="50%" stop-color="#ffe4ee"/>
+              <stop offset="100%" stop-color="#ffb8cf"/>
+            </linearGradient>
+            <radialGradient id="bunnyBell" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff4c4"/>
+              <stop offset="65%" stop-color="#fae2a3"/>
+              <stop offset="100%" stop-color="#dfb55a"/>
+            </radialGradient>
+            <radialGradient id="bunnyCheek" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9ab8" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#ff9ab8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Đuôi bông tròn xù lấp ló phía sau -->
+          <g class="bunny-tail">
+            <circle cx="80.5" cy="95.5" r="8.0" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.34" stroke-width="1.1"/>
+          </g>
+
+          <!-- Hai tai thỏ bông mềm mại đung đưa theo nhịp nhảy -->
+          <g class="bunny-ear-l">
+            <path d="M37.8 46.2 C30.5 33.7, 26.5 14.1, 34.4 11.5 C42.3 9.0, 50.6 27.1, 52.1 41.5 Z" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.38" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M41.1 43.2 C36.1 33.3, 33.0 19.5, 37.4 18.1 C41.9 16.6, 47.4 29.6, 49.2 40.5 Z" fill="url(#bunnyPink)"/>
+          </g>
+          <g class="bunny-ear-r">
+            <path d="M67.9 41.5 C69.4 27.1, 77.7 9.0, 85.6 11.5 C93.5 14.1, 89.5 33.7, 82.2 46.2 Z" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.38" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M70.8 40.5 C72.6 29.6, 78.1 16.6, 82.6 18.1 C87.0 19.5, 83.9 33.3, 78.9 43.2 Z" fill="url(#bunnyPink)"/>
+          </g>
+
+          <!-- Hai tay mũm mĩm vẫy múa vui vẻ -->
+          <g class="bunny-arm-l">
+            <path d="M40.8 84.5 C31.4 78.4, 25.8 73.5, 29.5 68.8 C33.2 64.2, 39.3 68.4, 47.4 76.0 Z" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.36" stroke-width="1.15" stroke-linejoin="round"/>
+            <ellipse cx="33.1" cy="71.9" rx="2.9" ry="2.2" transform="rotate(-38 33.1 71.9)" fill="url(#bunnyPink)" opacity="0.88"/>
+          </g>
+          <g class="bunny-arm-r">
+            <path d="M72.6 76.0 C80.7 68.4, 86.8 64.2, 90.5 68.8 C94.2 73.5, 88.6 78.4, 79.2 84.5 Z" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.36" stroke-width="1.15" stroke-linejoin="round"/>
+            <ellipse cx="86.9" cy="71.9" rx="2.9" ry="2.2" transform="rotate(38 86.9 71.9)" fill="url(#bunnyPink)" opacity="0.88"/>
+          </g>
+
+          <!-- Thân thỏ bông tròn trịa đáng yêu -->
+          <path d="M46.5 70 C40 78, 36.8 92, 41.8 101.2 C45.8 107.2, 53 108.0, 60 108.0 C67 108.0, 74.2 107.2, 78.2 101.2 C83.2 92, 80 78, 73.5 70 Z" fill="url(#bunnyBodyFur)" stroke="#cfa0b2" stroke-opacity="0.4" stroke-width="1.25"/>
+          <ellipse cx="60" cy="91.5" rx="12.6" ry="10.2" fill="#ffe6ee" opacity="0.84"/>
+
+          <!-- Hai bàn chân bông xinh xắn nhịp trên cạnh trên ô lời chúc -->
+          <g class="bunny-foot-l">
+            <ellipse cx="48.5" cy="105.6" rx="9.2" ry="5.5" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.42" stroke-width="1.15"/>
+            <ellipse cx="48.5" cy="106.2" rx="4.4" ry="2.4" fill="url(#bunnyPink)" opacity="0.82"/>
+          </g>
+          <g class="bunny-foot-r">
+            <ellipse cx="71.5" cy="105.6" rx="9.2" ry="5.5" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.42" stroke-width="1.15"/>
+            <ellipse cx="71.5" cy="106.2" rx="4.4" ry="2.4" fill="url(#bunnyPink)" opacity="0.82"/>
+          </g>
+
+          <!-- Khăn quàng cổ hồng phấn kèm chuông vàng mừng năm mới -->
+          <path d="M68.5 73.5 C71.5 78.5, 73.2 84.5, 71.2 89.2 C69.8 90.2, 66.8 89.8, 65.8 88.2 C66.6 83.2, 65.6 77.8, 63.8 73.6 Z" fill="url(#bunnyBow)" stroke="#c87d99" stroke-opacity="0.28" stroke-width="0.9"/>
+          <path d="M42.8 70.8 C48.2 74.6, 71.8 74.6, 77.2 70.8 C78.5 73.0, 77.6 76.2, 74.8 76.8 C69.2 78.2, 50.8 78.2, 45.2 76.8 C42.4 76.2, 41.5 73.0, 42.8 70.8 Z" fill="url(#bunnyScarf)" stroke="#c87d99" stroke-opacity="0.32" stroke-width="1"/>
+          <g class="bunny-bell">
+            <circle cx="60" cy="79.2" r="4.0" fill="url(#bunnyBell)" stroke="#c79540" stroke-opacity="0.55" stroke-width="0.75"/>
+            <circle cx="58.6" cy="77.9" r="1.0" fill="#fffdf2" opacity="0.88"/>
+            <line x1="57.7" y1="80.6" x2="62.3" y2="80.6" stroke="#a6732a" stroke-width="0.85" stroke-linecap="round"/>
+            <circle cx="60" cy="80.6" r="0.9" fill="#a6732a"/>
+          </g>
+
+          <!-- Đầu thỏ bông kiểu mochi mũm mĩm -->
+          <path d="M60 32.5 C74 32.5, 86.5 40.5, 87.5 53.5 C88.3 64.5, 79 73.0, 60 73.0 C41 73.0, 31.7 64.5, 32.5 53.5 C33.5 40.5, 46 32.5, 60 32.5 Z" fill="url(#bunnyFur)" stroke="#cfa0b2" stroke-opacity="0.42" stroke-width="1.3"/>
+          <ellipse cx="53" cy="39" rx="9" ry="3.2" transform="rotate(-14 53 39)" fill="#ffffff" opacity="0.62"/>
+
+          <!-- Nơ hồng phấn xinh xắn nằm phía trước gốc tai trái -->
+          <g class="bunny-bow">
+            <path d="M43.6 36.2 C39.4 30.8, 34.4 31.2, 34.8 36.0 C35.1 40.2, 39.8 39.4, 43.6 36.8 Z" fill="url(#bunnyBow)" stroke="#c87d99" stroke-opacity="0.38" stroke-width="0.85"/>
+            <path d="M44.2 36.2 C47.8 30.5, 52.8 30.4, 52.8 35.0 C52.8 39.2, 48.0 39.2, 44.2 36.8 Z" fill="url(#bunnyBow)" stroke="#c87d99" stroke-opacity="0.38" stroke-width="0.85"/>
+            <circle cx="43.9" cy="36.4" r="2.4" fill="#fae2a3" stroke="#d19d47" stroke-opacity="0.48" stroke-width="0.65"/>
+          </g>
+
+          <!-- Má hồng phúng phính -->
+          <ellipse cx="40.5" cy="59.8" rx="6.6" ry="4.1" fill="url(#bunnyCheek)"/>
+          <ellipse cx="79.5" cy="59.8" rx="6.6" ry="4.1" fill="url(#bunnyCheek)"/>
+
+          <!-- Đôi mắt long lanh biết chớp -->
+          <g class="bunny-eyes">
+            <ellipse cx="48.8" cy="54.2" rx="3.7" ry="4.3" fill="#32172c"/>
+            <circle cx="47.5" cy="52.4" r="1.45" fill="#ffffff"/>
+            <circle cx="50.0" cy="55.6" r="0.72" fill="#ffeaf3"/>
+
+            <ellipse cx="71.2" cy="54.2" rx="3.7" ry="4.3" fill="#32172c"/>
+            <circle cx="69.9" cy="52.4" r="1.45" fill="#ffffff"/>
+            <circle cx="72.4" cy="55.6" r="0.72" fill="#ffeaf3"/>
+          </g>
+
+          <!-- Mũi hồng bé xíu & nụ cười vui vẻ -->
+          <ellipse cx="60" cy="57.2" rx="2.35" ry="1.65" fill="#ff92b4"/>
+          <ellipse cx="59.3" cy="56.7" rx="0.75" ry="0.45" fill="#ffe8f0" opacity="0.9"/>
+          <path d="M55.4 60.4 C56.7 63.0, 59.1 63.1, 60.0 60.6 C60.9 63.1, 63.3 63.0, 64.6 60.4" stroke="#6f3a52" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
     <main class="scene">
 
     <!-- ✏️ [MỤC 2] Dòng mở đầu nhỏ phía trên tiêu đề -->
@@ -573,7 +997,7 @@
     <div class="divider"><span>♡</span></div>
 
     <!-- ✏️ [MỤC 5] Lời chào & tên người nhận -->
-    <p class="greeting">Dear em Hà,</p>
+    <p class="greeting">Dear eim Hà,</p>
 
     <!-- ✏️ [MỤC 6] Đoạn chúc thứ nhất (dành cho em Hà) -->
     <p class="message">
@@ -593,7 +1017,7 @@
   </div>
 
   <!-- ✏️ [MỤC 10] Dòng gợi ý nhỏ nằm dưới khung thiệp -->
-  <div class="hint">Em chạm bất kỳ đâu trên màn hình để <span class="kw">thắp sáng bầu trời</span> nhóoo 🎆🎆</div>
+  <div class="hint">Em chạm bất kỳ đâu trên màn hình để <span class="kw">thắp sáng bầu trời</span> nhóoo 🎆</div>
 </div>
 
 <script>
@@ -604,6 +1028,17 @@
   const ctx = skyCanvas.getContext('2d');
   const wishToast = document.getElementById('wishToast');
   const wishBtn = document.getElementById('more');
+  const bunnyPerch = document.getElementById('bunnyPerch');
+  let bunnyTimer = null;
+
+  function cheerBunny() {
+    if (!bunnyPerch) return;
+    bunnyPerch.classList.remove('is-excited');
+    void bunnyPerch.offsetWidth;
+    bunnyPerch.classList.add('is-excited');
+    clearTimeout(bunnyTimer);
+    bunnyTimer = setTimeout(() => bunnyPerch.classList.remove('is-excited'), 980);
+  }
 
   let w = window.innerWidth;
   let h = window.innerHeight;
@@ -651,7 +1086,7 @@
     'Mong năm mới mang đến cho em thật nhiều cơ hội đẹp và những bước tiến thật xa 🌟',
     'Chúc gia đình em bốn mùa thuận hòa, lúc nào cũng đầy ắp tiếng cười ấm áp 🏡',
     'Chúc em năm mới thật nhiều năng lượng tích cực, giữ mãi sự dịu dàng và nụ cười này 🌼',
-    'Mong mọi chuyến đi của em trong 2027 đều bình an và đáng nhớ',
+    'Mong mọi chuyến đi của em trong 2027 đều bình an và đáng nhớ 🛫',
     'Chúc em năm 2027 thuận lợi đủ đường, tài lộc rủng rỉnh và may mắn ngập tràn ✨',
     'Mong giữa những ngày bận rộn, em vẫn luôn có được thời gian vui vẻ, tự do cho riêng mình ☕'
   ];
@@ -1196,7 +1631,7 @@
 
   // Chạm bất kỳ đâu trên màn hình để bắn pháo hoa
   document.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, .bunny-perch')) return;
     const baseX = e.clientX;
     const baseY = Math.min(Math.max(e.clientY, h * 0.08), h * 0.55);
     launch(baseX, baseY);
@@ -1208,6 +1643,7 @@
   wishBtn.addEventListener('click', (e) => {
     e.stopPropagation();
 
+    cheerBunny();
     wishToast.textContent = getNextWish();
     wishToast.classList.add('show');
     clearTimeout(toastTimer);
@@ -1218,6 +1654,19 @@
       scheduleLaunch(() => launch(rand(w * 0.14, w * 0.86), rand(h * 0.09, h * 0.39)), 180 + i * 170);
     }
   });
+
+  // Chạm nhẹ vào em thỏ bông cũng làm em nhảy reo vui và bắn một quả pháo hồng sữa
+  if (bunnyPerch) {
+    bunnyPerch.addEventListener('pointerdown', (e) => e.stopPropagation());
+    bunnyPerch.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cheerBunny();
+      const br = bunnyPerch.getBoundingClientRect();
+      const bx = Math.min(w * 0.88, Math.max(w * 0.12, br.left + br.width / 2 + rand(-18, 18)));
+      const by = Math.max(h * 0.1, Math.min(br.top - 48, h * 0.34));
+      launch(bx, by, palettes[0]);
+    });
+  }
 })();
 </script>
 </body>
